@@ -16,6 +16,27 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+  go-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      APP_PORT: "8080"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-appdb}
+      POSTGRES_SSLMODE: disable
+      IMPORT_MAX_WORKERS: "3"
+      DB_MAX_OPEN_CONNS: "30"
+      DB_MAX_IDLE_CONNS: "15"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "18080:8080"
+    restart: unless-stopped
 volumes:
   pgdata: {}
 
