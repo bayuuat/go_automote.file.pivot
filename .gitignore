@@ -1,0 +1,51 @@
+# Go build artifacts
+bin/
+build/
+dist/
+coverage/
+*.out
+*.test
+*.prof
+*.cov
+
+# Go workspace files (if any)
+go.work
+go.work.sum
+
+# Binaries (local)
+go-api
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE/editor
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temp/cache
+tmp/
+.cache/
+
+# Docker compose local overrides
+docker-compose.override.yml
+
+# Node leftovers (safety)
+node_modules/
+
+# Local data volumes
+pgdata/
+
+# Cursor/Editor artifacts
+.cursor*/
+
+
